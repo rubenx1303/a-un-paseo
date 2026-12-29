@@ -57,7 +57,7 @@ Una acción de GitHub lo rehace todo cada lunes: baja el mapa, saca calles y sit
 - **Los minutos.** Comparados con [Valhalla](https://github.com/valhalla/valhalla), otro calculador de rutas a pie, en 3.290 recorridos de 329 municipios de Baleares, Canarias y La Rioja, la diferencia típica es de un metro. En 97 de cada 100 no llega a un minuto. Los dos usan el mismo mapa, así que esto prueba el cálculo, no que el mapa esté completo.
 - **Los sitios.** OpenStreetMap lo hacen voluntarios y no está completo. Por eso la web dice, para cada provincia, cuántas farmacias tiene el mapa y cuántas hay de verdad: es lo único que se puede contrastar en toda España. En total son unas 18.200 de 22.273.
 - **Una prueba a fondo.** En la Comunidad de Madrid se comparó con el registro oficial de farmacias desde 6.000 puntos. La web acierta si hay una farmacia a quince minutos en 96 de cada 100, y da el mismo tiempo, minuto arriba o abajo, en 82. Cuando falla, casi siempre es porque la pone más lejos de lo que está.
-- **En los pueblos, menos.** En Castilla y León hay 755 pueblos con farmacia según el registro de la Junta. Desde el centro del pueblo, la web la encuentra en 66 de cada 100.
+- **En los pueblos, menos.** En Castilla y León hay 755 pueblos con farmacia según el registro de la Junta. Desde el centro del pueblo, la web la encuentra en 67 de cada 100.
 - **Lo que está mal etiquetado.** Un mismo tipo de sitio puede estar puesto en el mapa de muchas maneras: hay parques apuntados como jardín y centros de salud que solo llevan el nombre. Las reglas de `sitios.py` recogen los casos que no dejan duda. Los parques sin nombre de menos de media hectárea no se cuentan, porque casi siempre son trozos de césped.
 - **Lo que no cuenta.** Ni las cuestas ni la espera en los semáforos.
 
@@ -79,7 +79,7 @@ PYTHONPATH=src uv run python -m paseo web/datos rioja.osm.pbf
 npx serve web
 ```
 
-El ejemplo de la portada es de Madrid, así que con otra provincia saldrá vacío hasta que busques una dirección. Para toda España hacen falta unos 8 GB de memoria y veinte minutos.
+El ejemplo de la portada es de Madrid, así que con otra provincia saldrá vacío hasta que busques una dirección. Para toda España hacen falta unos 8 GB de memoria y unos diez minutos.
 
 Pruebas, con un pueblo inventado y sin internet:
 
