@@ -1,0 +1,13 @@
+# Pruebas del código, con un pueblo inventado. No bajan ningún mapa.
+name: tests
+on:
+  push:
+    paths: ["src/**", "tests/**", "web/*.js", "pyproject.toml", "uv.lock", ".github/workflows/tests.yml"]
+  pull_request:
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --frozen pytest -q

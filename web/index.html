@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A un paseo: qué hay a quince minutos andando de una casa</title>
+<meta name="description" content="Escribe una dirección de España y mira qué hay a quince minutos a pie: supermercado, farmacia, colegio, parque, metro. Puedes compararla con otra.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d4f9c'/><rect x='3.5' y='3.5' width='25' height='25' rx='3' fill='none' stroke='white' stroke-width='2'/><text x='16' y='23' font-family='sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='white'>15</text></svg>">
+<link rel="preload" href="letra/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <p class="marca">A un paseo</p>
+  <h1>¿Qué hay a quince minutos andando?</h1>
+  <p class="entrada">Escribe tu dirección, o la de un piso que estés mirando, y te digo cuánto se tarda a pie en llegar al súper, a la farmacia, al colegio o al metro.</p>
+</header>
+
+<div class="placas">
+<form class="placa a" data-casa="a" autocomplete="off">
+  <label for="dir-a">Dirección: calle, número y ciudad</label>
+  <input id="dir-a" type="text" placeholder="Calle Fuencarral 45, Madrid" enterkeyhint="search">
+  <button type="submit">Ver qué hay cerca</button>
+  <ul class="lista" role="listbox" hidden></ul>
+</form>
+<form class="placa b" id="placa-b" data-casa="b" autocomplete="off" hidden>
+  <label for="dir-b">La otra dirección: calle, número y ciudad</label>
+  <input id="dir-b" type="text" placeholder="Avenida de Europa 20, Pozuelo" enterkeyhint="search">
+  <button type="submit">Comparar</button>
+  <ul class="lista" role="listbox" hidden></ul>
+</form>
+</div>
+<button type="button" class="comparar" id="comparar" aria-expanded="false" aria-controls="placa-b">Comparar con otra dirección</button>
+<p id="aviso" class="aviso" role="status"></p>
+
+<main>
+  <section class="resultado" aria-labelledby="t-resultado">
+    <div class="encima">
+      <h2 id="t-resultado">Lo que hay cerca</h2>
+      <div class="paso" role="radiogroup" aria-label="A qué paso andas">
+        <b aria-hidden="true">Paso</b>
+        <label><input type="radio" name="paso" value="4"><span>tranquilo</span></label>
+        <label><input type="radio" name="paso" value="4.8" checked><span>normal</span></label>
+        <label><input type="radio" name="paso" value="5.6"><span>ligero</span></label>
+      </div>
+    </div>
+    <div id="resumen" class="resumen" aria-live="polite"></div>
+    <div id="tabla"></div>
+  </section>
+  <section class="mapas" id="mapas" aria-label="Mapas"></section>
+</main>
+
+<section class="notas">
+  <div>
+    <h2>Cómo se calcula</h2>
+    <p>El tiempo es andando por las calles, no en línea recta. Se busca el camino más corto a pie desde la puerta hasta cada sitio y se pasa a minutos: 4 km/h a paso tranquilo, 4,8 normal y 5,6 ligero.</p>
+    <p>No cuenta las cuestas ni la espera en los semáforos. En un barrio empinado o con avenidas grandes, súmale algo.</p>
+  </div>
+  <div>
+    <h2>Qué puede fallar</h2>
+    <p id="nota-fuente">Las calles y los sitios salen de <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, un mapa que hacen voluntarios. Si aquí no sale una tienda, puede que exista y nadie la haya apuntado todavía; también puede salir una que ya cerró.</p>
+    <p>Lo hemos comparado con el registro oficial de farmacias de la Comunidad de Madrid desde 6.000 puntos. Acierta si hay una a quince minutos en 96 de cada 100. Cuando falla, casi siempre la pone más lejos de lo que está.</p>
+    <p>En los pueblos falla bastante más. En Castilla y León, de cada tres pueblos con farmacia, el mapa solo la tiene en dos.</p>
+    <p>Antes de decidir por un colegio, un centro de salud o una farmacia, compruébalo.</p>
+  </div>
+  <div>
+    <h2>Qué pasa con la dirección que escribes</h2>
+    <p>Se consulta en <a href="https://www.cartociudad.es/">CartoCiudad</a>, el buscador público del Instituto Geográfico Nacional, para saber dónde está. Los tiempos se calculan en tu navegador y esta web no guarda nada.</p>
+    <p>Si prefieres no escribirla, pincha en el mapa donde esté la casa.</p>
+  </div>
+</section>
+<footer>
+  <p>Mapa del <span id="fecha"></span>, © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Direcciones: CartoCiudad, CC-BY 4.0 <a href="https://www.scne.es/">scne.es</a>. <a href="https://github.com/rubenx1303/a-un-paseo">Código y método</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

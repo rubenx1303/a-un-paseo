@@ -1,0 +1,12 @@
+# Lo que se genera a partir del mapa (lo monta la acción de cada semana)
+web/datos/
+*.osm.pbf
+publicado.json
+
+.env
+privado/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
